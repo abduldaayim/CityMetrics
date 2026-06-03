@@ -1,0 +1,74 @@
+city: "chicago"   # "chicago" | "nyc" | "both"
+
+chicago:
+  base_url: "https://data.cityofchicago.org/resource"
+  app_token: ""   # set in .env as CHICAGO_APP_TOKEN
+  datasets:
+    crime:        "ijzp-q8t2"
+    traffic:      "n4j6-wkkf"
+    complaints:   "v6vf-nfxy"   # 311 service requests
+    permits:      "ydr8-5enu"   # building permits
+  default_limit: 50000
+  days_back: 30
+
+nyc:
+  base_url: "https://data.cityofnewyork.us/resource"
+  app_token: ""   # set in .env as NYC_APP_TOKEN
+  datasets:
+    crime:        "5uac-w243"   # NYPD complaint data
+    traffic:      "i4gi-tjb9"   # DOT traffic speeds
+    complaints:   "erm2-nwe9"   # 311 service requests
+  default_limit: 50000
+  days_back: 30
+
+health_score:
+  weights:
+    crime_safety:    0.30   # lower crime = higher score
+    transit_access:  0.20   # proximity to transit stops
+    green_space:     0.15   # parks and green coverage
+    infrastructure:  0.20   # 311 complaint resolution rate
+    income_proxy:    0.15   # permit activity as economic proxy
+  score_range: [0, 100]
+
+clustering:
+  dbscan_eps: 0.003          # ~300 meters in lat/lng degrees
+  dbscan_min_samples: 5
+  crime_types_focus:
+    - "THEFT"
+    - "BATTERY"
+    - "ASSAULT"
+    - "ROBBERY"
+    - "BURGLARY"
+
+traffic:
+  congestion_threshold: 0.6   # speed ratio below this = congested
+  peak_hours:
+    morning: [7, 8, 9]
+    evening: [16, 17, 18, 19]
+
+infrastructure:
+  model: "random_forest"
+  priority_features:
+    - complaint_count
+    - complaint_age_days
+    - repeat_complaints
+    - neighbourhood_score
+    - complaint_category_weight
+  n_estimators: 100
+  random_state: 42
+
+paths:
+  raw_data:       "data/raw/"
+  processed_data: "data/processed/"
+  maps_output:    "reports/maps/"
+  exports_output: "reports/exports/"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+
+scheduler:
+  run_hour: 2      # 2:00 AM daily
+  run_minute: 0
+  timezone: "America/Chicago"
