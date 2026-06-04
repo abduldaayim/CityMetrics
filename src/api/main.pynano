@@ -1,0 +1,4 @@
+raw    = client.fetch_all()
+raw    = client.fetch_crime()
+raw    = {"crime": raw, "traffic": pd.DataFrame(), "complaints": client.fetch_311_complaints(), "permits": pd.DataFrame()}
+

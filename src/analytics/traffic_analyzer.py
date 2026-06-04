@@ -46,7 +46,7 @@ class TrafficAnalyzer:
 
         id_col = "segmentid" if "segmentid" in traffic_df.columns else "id"
 
-        if id_col not in traffic_df.columns:
+        if traffic_df.empty or id_col not in traffic_df.columns:
             logger.warning("No segment ID column found")
             return pd.DataFrame()
 
@@ -90,8 +90,8 @@ class TrafficAnalyzer:
         """
         logger.info("Building hourly congestion matrix ...")
 
-        if "hour" not in traffic_df.columns:
-            logger.warning("No 'hour' column — cannot build hourly matrix")
+        if traffic_df.empty or "hour" not in traffic_df.columns:
+            logger.warning("No traffic data — skipping hourly matrix")
             return pd.DataFrame()
 
         matrix = (
@@ -121,7 +121,7 @@ class TrafficAnalyzer:
         Compare congestion during peak and off-peak hours.
         Returns a summary dict ready for reporting.
         """
-        if "hour" not in traffic_df.columns:
+        if traffic_df.empty or "hour" not in traffic_df.columns:
             return {}
 
         all_peak = self.peak_morning + self.peak_evening

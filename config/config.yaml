@@ -5,10 +5,10 @@ chicago:
   app_token: ""   # set in .env as CHICAGO_APP_TOKEN
   datasets:
     crime:        "ijzp-q8t2"
-    traffic:      "n4j6-wkkf"
+    traffic:      "8v9z-ywc9"
     complaints:   "v6vf-nfxy"   # 311 service requests
     permits:      "ydr8-5enu"   # building permits
-  default_limit: 50000
+  default_limit: 5000
   days_back: 30
 
 nyc:
@@ -18,7 +18,7 @@ nyc:
     crime:        "5uac-w243"   # NYPD complaint data
     traffic:      "i4gi-tjb9"   # DOT traffic speeds
     complaints:   "erm2-nwe9"   # 311 service requests
-  default_limit: 50000
+  default_limit: 5000
   days_back: 30
 
 health_score:

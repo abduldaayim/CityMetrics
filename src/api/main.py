@@ -99,13 +99,12 @@ def _run_pipeline():
         # 1. Ingest
         _pipeline_status["message"] = "Ingesting data from Chicago API ..."
         client = ChicagoDataClient()
-        raw    = client.fetch_all()
-
+        raw = {"crime": client.fetch_crime(), "traffic": __import__("pandas").DataFrame(), "complaints": client.fetch_311_complaints(), "permits": __import__("pandas").DataFrame()}
         # 2. Clean
         _pipeline_status["message"] = "Cleaning data ..."
         cleaner = DataCleaner()
         crime_clean    = cleaner.clean_crime(raw["crime"])
-        traffic_clean  = cleaner.clean_traffic(raw["traffic"])
+        traffic_clean  = cleaner.clean_traffic(pd.DataFrame())
         complaints_clean = cleaner.clean_complaints(raw["complaints"])
         permits_clean  = raw.get("permits", pd.DataFrame())
 
@@ -121,8 +120,8 @@ def _run_pipeline():
 
         _pipeline_status["message"] = "Analysing traffic ..."
         analyzer      = TrafficAnalyzer()
-        seg_scores    = analyzer.segment_congestion_scores(traffic_clean)
-        hourly_matrix = analyzer.hourly_congestion_matrix(traffic_clean)
+        seg_scores    = pd.DataFrame()
+        hourly_matrix = pd.DataFrame()
 
         _pipeline_status["message"] = "Ranking infrastructure ..."
         ranker   = InfrastructureRanker()

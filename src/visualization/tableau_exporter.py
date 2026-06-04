@@ -122,9 +122,8 @@ class TableauExporter:
         # Hourly matrix
         hourly = hourly_matrix.copy()
         hourly["data_date"]  = self.today
-        hourly["hour_label"] = hourly["hour"].apply(
-            lambda h: f"{h:02d}:00"
-        )
+        if not hourly.empty and "hour" in hourly.columns:
+            hourly["hour_label"] = hourly["hour"].apply(lambda h: f"{h:02d}:00")
         p2 = self.output_dir / "traffic_hourly.csv"
         hourly.to_csv(p2, index=False)
         paths["hourly"] = p2

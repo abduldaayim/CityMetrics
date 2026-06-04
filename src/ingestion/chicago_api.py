@@ -56,7 +56,7 @@ class ChicagoDataClient:
         Handles 429 rate-limit responses with automatic retry.
         """
         url = f"{self.base_url}/{dataset_id}.json"
-        limit = limit or self.default_limit
+        limit = limit or 5000
         offset = 0
         all_records = []
 
@@ -65,7 +65,7 @@ class ChicagoDataClient:
         while True:
             params["$offset"] = offset
             try:
-                resp = self.session.get(url, params=params, timeout=30)
+                resp = self.session.get(url, params=params, timeout=60)
                 resp.raise_for_status()
             except requests.HTTPError as e:
                 if resp.status_code == 429:
